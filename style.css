@@ -1,0 +1,436 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root{
+    --zr-color: black;
+    --main-color: grey;
+    --second-color: rgb(181, 181, 181);
+    --third-color: white;
+}
+
+/* animation */
+@keyframes infinity-loop {
+    0% {transform: translateX(-100%);}
+    100% {transform: translateX(-1%);}
+}
+@keyframes fade-in{
+    from{opacity: 0;}
+    to{opacity: 1;}
+}
+@keyframes rotate-360{
+    from{transform: rotate(0);}
+    to{transform: rotate(360deg);}
+}
+@keyframes scale-big{
+    from{transform: scale(98%);}
+    to{transform: scale(100%);}
+}
+@keyframes down{
+    from{transform: translateY(-1vw);}
+    to{transform: translateY(0);}
+}
+/* body */
+body{
+    background-color: var(--main-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 1.3vw;
+    letter-spacing: 0.1vw;
+}
+
+/* main and total inside*/
+nav, main > *:not(.history), .history > .main-content{
+    padding: 2vw 4vw;
+}
+main h3{
+    text-transform: uppercase;
+}
+.box:hover{
+    box-shadow: 0 0 1vw var(--main-color);
+}
+.box:hover .big{
+    filter: drop-shadow(0 0 1vw var(--third-color));
+}
+.box:hover .small{
+    box-shadow: 0 0 2vw var(--third-color);
+}
+
+/* navigation */
+nav{
+    display: flex; 
+    width: 100%;
+    height: 8vw;
+    justify-content: space-between;
+    align-items: center;
+}
+.content{
+    display: flex;
+    gap: 3vw;
+    align-items: center;
+}
+nav .logo{
+    background-color: var(--third-color);
+    padding: 1vw 10%;
+    border-radius: 0.5vw;
+    /* width: 30%; */
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 110%;
+}
+
+/* R&B... */
+.running-text{
+    background-color: var(--third-color);
+    overflow: hidden;
+    white-space: nowrap;
+    width: 100vw;
+}
+.running-text > p{
+    height: 5vw;
+    display: flex;
+    align-items: center;
+    letter-spacing: 100%;
+    text-transform: uppercase;
+    animation: infinity-loop 10s linear infinite;
+}
+
+/* --> intro */
+.introduce{
+    display: flex;
+    gap: 5vw;
+    align-items: center;
+    background-color: var(--second-color);
+}
+.introduce .main-content{
+    width: 60%;
+}
+.introduce > .main-content > h3{
+    padding: 0.5vw 0;
+}
+.avt{
+    background-image: url(img/DVD.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 0.5vw;
+    width: 40%;
+    aspect-ratio: 1/1;
+    box-shadow: 0 0 5vw var(--third-color);
+    transition: 0.3s;
+}
+.avt:hover{
+    transform: scale(105%);
+    box-shadow: 0 0 1vw var(--third-color);
+}
+/* --> fact */
+main .q-fact{
+    background-color: var(--third-color);
+}
+.q-fact > h3{
+    text-align: center;
+}
+.q-fact > .container{
+    padding: 2vw 0 1vw 0;
+    display: grid;
+    gap: 2.5vw;
+    grid-template-columns: repeat(auto-fit, minmax(25%, 1fr));
+}
+.q-fact > .container h3{
+    text-transform: none;
+}
+.q-fact > .container > .box{
+    background-color: var(--second-color);
+    border-radius: 0.5vw;
+    height: 100%;
+    padding: 10% 10%;
+    text-transform: capitalize;
+    transition: 0.3s;
+}
+
+/* --> history */
+main .history{ 
+    position: relative;
+    /* height: 50vh; */
+}
+    /* -- --> background */
+#bg{
+    display: flex;
+    flex-direction: column;
+}
+/* :is(#bg){
+    height: 50vh;
+    position: absolute;
+    width: 100%;
+} */
+#up-bg, #lo-bg{
+    position: absolute;
+    width: 100%;
+    /* height: 49.6%; */
+}
+#up-bg{
+    background-color: var(--second-color);
+    top: 0;
+    height: 40%;
+}
+#lo-bg{
+    background: var(--third-color);
+    bottom: 0;
+    height: 59%;
+}
+    /* -- --> content*/
+.history > .main-content{
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+}
+
+    /* -- -- --> content inside */
+.history .hide-tab{
+    display: none;
+    padding: 1vw 0;
+    animation: fade-in 0.3s;
+}
+    /* -- -- --> button inside */
+.main-content > input[type="radio"]{
+    display: none;
+}
+.main-content > label{
+    cursor: pointer;
+    border-bottom: 0.3vw solid var(--third-color);
+    padding: 0 2vw 0;
+    transition: all 0.1s;
+}
+.main-content > label:hover{
+    box-shadow: 0 1vw 1vw -0.5vw var(--third-color);
+}
+.main-content > .detail,
+.main-content > .pic{
+    padding: 1vw 0;
+}
+.history .pic img{
+    transition: all 0.3s;
+}
+.history .pic img:hover{
+    transform: scale(105%);
+}
+.history .pic:hover img:not(:hover){
+    opacity: 0.9;
+}
+    /* -- -- --> image inside*/
+
+.history .box-{
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+    gap: 1vw;
+    height: 10%;
+}
+.i-b, .i-s, .i-m{
+    grid-column: span 1;
+    aspect-ratio: 1/0.5;
+}
+.i-b{
+    grid-row: span 3;
+    
+}
+.i-s{
+    grid-row: span 1;
+    /* aspect-ratio: 1/1; */
+}
+.i-m{
+    grid-row: span 2;
+}
+.box- img{
+    width: 100%;
+    border-radius: 0.5vw;
+    height: 100%;
+    object-fit: cover;
+}
+
+    /* -- -- --> interact here */
+.main-content > input[type="radio"]:checked + label{
+    border-bottom: 0.2vw solid var(--main-color);
+}
+.main-content:has(#de-40s:checked) .de-40{display: grid;}
+.main-content:has(#de-50s:checked) .de-50{display: grid;}
+.main-content:has(#de-60s:checked) .de-60{display: grid;}
+.main-content:has(#de-80s:checked) .de-80{display: grid;}
+.main-content:has(#de-00s:checked) .de-00{display: grid;}
+
+/* -- --> Signature Characteristics */
+.sign-ch{
+    display: flex;
+    gap: 5vw;
+    align-items: center;
+    overflow: hidden;
+    justify-content: center;
+    /* padding: 2vw 0; */
+}
+.sign-ch > img{
+    width: 30%;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 1vw 5vw var(--zr-color);
+    transition: all 0.3s;
+    animation: rotate-360 3s infinite linear;
+}
+.sign-ch > .main-content > h3{
+    padding-bottom: 1vw;
+}
+
+/* -- -->  Musical Characteristics + Subgenres of R&B*/
+.more-info{
+    background-color: var(--third-color);
+    text-align: center;
+}
+.more-info > *{
+    padding: 1vw 0;
+    text-align: center;
+}
+.more-info > *:not(label, input){
+    text-align: start;
+}
+.hide-tab{
+    display: none;
+}
+.more-info .main-content{
+    padding-bottom: 2vw;
+    /* text-align-last: center; */
+}
+.more-info > .main-content > .hide-tab{
+    /* display: flex; */
+    justify-content: center;
+    gap: 5vw;
+}
+.more-info .box{
+    background-color: var(--second-color);
+    /* padding: 2vw 10vw; */
+    border-radius: 1vw;
+    gap: 5vw;
+    height: 20vw;
+    width: 100%;
+    margin: 5vw 0;
+    position: relative;
+}
+.more-info h4{
+    padding: 2vw 15vw;
+    height: 30%;
+}
+.more-info p{
+    /* height: 70%; */
+    padding: 0 5vw;
+}
+.more-info .box-decor{
+    position: absolute;
+    z-index: 3;
+    border-radius: 1vw;
+}
+.small{
+    width: 20%;
+    /* height: 10%; */
+    aspect-ratio: 1;
+    top: -4vw;
+    left: 5vw;
+    background-color: var(--main-color);
+}
+.big{
+    background-image: url(img/double-quotation-mark.png) ;
+    background-size: cover;
+    width: 30%;
+    /* height: 10%; */
+    aspect-ratio: 1;
+    bottom: -5vw;
+    right: 3vw;
+}
+    /* -- -- --> button */
+.more-info input{
+    display: none;
+}
+.more-info label{
+    padding: 1vw 0;
+}
+
+.more-info .info-btn{
+    cursor: pointer;
+    border: 0.1vw solid var(--main-color);
+    background-color: var(--main-color);
+    padding: 0 5vw;
+    border-radius: 1vw;
+    margin: 2.5vw;
+    text-align: center;
+}
+    /* -- -- --> INTERACT */
+.more-info > input[type="radio"]:checked + .info-btn{
+    padding: 0 0.75vw;
+}
+.more-info:has(#music-ch-01:checked) .music-ch,
+.more-info:has(#music-ch-02:checked) .music-ch,
+.more-info:has(#music-ch-01:checked) .music-ch-a,
+.more-info:has(#music-ch-02:checked) .music-ch-b,
+.more-info:has(#subgen-01:checked) .subgen-,
+.more-info:has(#subgen-01:checked) .subgen-a,
+.more-info:has(#subgen-02:checked) .subgen-,
+.more-info:has(#subgen-02:checked) .subgen-b
+{
+    display: flex;
+    animation: fade-in 0.2s ease-in;
+}
+
+/* --> FINAL INFOMATION */
+.final-info{
+    background: var(--second-color);
+    display: flex;
+    gap: 5vw;
+}
+.final-info .main-content,
+.final-info .fun-fact{
+    position: relative;
+    padding: 2vw 4vw;
+    height: 70%;
+    
+}
+.line{
+    width: 80%;
+    height: 1%;
+    background-color: var(--third-color);
+    position: absolute;
+    top: 24%;
+}
+.final-info .box-decor{
+    width: 50%;
+    height: 4vw;
+    background-color: var(--third-color);
+    text-align: center;
+    line-height: 4vw;
+}
+    /* -- --> FUN FACT */
+.fun-fact{
+    background-color: var(--main-color);
+    width: 40%;
+}
+
+    /* -- --> ALL OTHERS INFOMATION */
+        /* -- -- -->  Influential Artists*/
+
+.artist > *, .albums > *, .playlist > *{
+    display: block;
+}
+.final-info .container{
+    
+    padding-top: 3vw ;
+}
+.final-info .main-content .container{
+    display: flex;
+    gap: 2vw;
+}
+.final-info a{
+    text-decoration: none;
+    color: black;
+}
+.final-info h4{
+    height: 20%;
+}
